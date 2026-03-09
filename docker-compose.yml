@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - s-network
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tiru
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: ecom
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data  
+    networks:
+      - s-network
+  # pgadmin:
+  #   image: dpage/pgadmin4
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@local.com
+  #     PGADMIN_DEFAULT_PASSWORD: admin123
+  #   ports:
+  #     - "5050:80"
+  #   depends_on:
+  #     - postgres
+  #   networks:
+  #     - s-network    
+
+networks:
+  s-network:
+    driver: bridge
+
+volumes:
+  pgdata:    
